@@ -31,7 +31,7 @@
   - Provides basic controls of the wardriver including:
     - Database controls
     - Hotspot toggling
-      - Creates an access point hosting the node-graph at 10.22.10.1:blahIforget
+      - Creates an access point hosting the node-graph at 10.22.10.1:5173
     - Scanner toggling
 
 ### Node-Graph
