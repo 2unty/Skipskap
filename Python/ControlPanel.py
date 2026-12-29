@@ -17,10 +17,10 @@ projPath = os.getenv("PROJPATH")
 
 # Paths
 monitorInit = f"{projPath}/Shell/MonitorInit.sh"
-btInit = f"{projPath}/Skipskap/Shell/BTInit.sh"
-nodeInit = f"{projPath}/Skipskap/Shell/NodeInit.sh"
-offIface = f"{projPath}/Skipskap/Shell/OffIface.sh"
-killAll = f"{projPath}/Skipskap/Shell/KillProcs.sh"
+btInit = f"{projPath}/Shell/BTInit.sh"
+nodeInit = f"{projPath}/Shell/NodeInit.sh"
+offIface = f"{projPath}/Shell/OffIface.sh"
+killAll = f"{projPath}/Shell/KillProcs.sh"
 
 operating = True
 
