@@ -9,11 +9,11 @@ if ((EUID != 0 )); then
   exit 1
 fi
 trap 'trap - EXIT; kill 0' EXIT
-runUser="hope"
-HOME="/home/$runUser"
+export RUNUSER="hope"
+export HOMEDIR="/home/$runUser"
 export DISPLAY=":0"
-export XAUTHORITY="${HOME}/.Xauthority"
-export PROJPATH="${HOME}/Skipskap"
+export XAUTHORITY="${HOMEDIR}/.Xauthority"
+export PROJPATH="${HOMEDIR}/Skipskap"
 "${PROJPATH}/Python/venv/bin/python3" "${PROJPATH}/Python/ControlPanel.py" &
 "${PROJPATH}/Python/venv/bin/python3" "${PROJPATH}/Python/Endpoints.py" &
 sudo -u $runUser "${PROJPATH}/Shell/DisplayInit.sh"

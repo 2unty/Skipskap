@@ -55,7 +55,7 @@ def init():
         iFaceNumber = next((char for char in res.stdout if char.isdigit()), None)
     except subprocess.CalledProcessError as e:
         print(f"Subprocess error: {e}")
-    
+
     bt = BluetoothHCISocket(int(iFaceNumber))
     bt.sr(HCI_Hdr()/HCI_Command_Hdr()/HCI_Cmd_LE_Set_Scan_Enable(enable=True))
     running = True

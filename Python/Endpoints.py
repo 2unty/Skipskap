@@ -14,7 +14,6 @@ dbConf = {
     "password": "skap",
     "database": "Scanned"
 }
-projPath = "/home/hope/Skipskap"
 # ** -> host="127.0.0.1", port="1919"
 def dbConn():
     return mariadb.connect(**dbConf)
@@ -187,6 +186,8 @@ def clearDB():
 
 def initJSON():
     global vendorJSON
+    #projPath = "/home/hope/Skipskap"
+    projPath = os.getenv("PROJPATH")
     with open(f"{projPath}/Python/macDB.json", "r", encoding="utf-8") as jsonFile:
         vendorJSON = json.load(jsonFile)
 
