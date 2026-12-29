@@ -12,15 +12,15 @@ import os
 logging.basicConfig(level=logging.INFO)
 
 # Get user home directory through environment variable
-#homeDir = os.getenv("HOME")
-homeDir = "/home/hope"
+projPath = os.getenv("PROJPATH")
+#homeDir = "/home/hope"
 
 # Paths
-monitorInit = f"{homeDir}/Skipskap/Shell/MonitorInit.sh"
-btInit = f"{homeDir}/Skipskap/Shell/BTInit.sh"
-nodeInit = f"{homeDir}/Skipskap/Shell/NodeInit.sh"
-offIface = f"{homeDir}/Skipskap/Shell/OffIface.sh"
-killAll = f"{homeDir}/Skipskap/Shell/KillProcs.sh"
+monitorInit = f"{projPath}/Shell/MonitorInit.sh"
+btInit = f"{projPath}/Skipskap/Shell/BTInit.sh"
+nodeInit = f"{projPath}/Skipskap/Shell/NodeInit.sh"
+offIface = f"{projPath}/Skipskap/Shell/OffIface.sh"
+killAll = f"{projPath}/Skipskap/Shell/KillProcs.sh"
 
 operating = True
 
