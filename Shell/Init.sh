@@ -16,5 +16,6 @@ export XAUTHORITY="${HOMEDIR}/.Xauthority"
 export PROJPATH="${HOMEDIR}/Skipskap"
 "${PROJPATH}/Python/venv/bin/python3" "${PROJPATH}/Python/ControlPanel.py" &
 "${PROJPATH}/Python/venv/bin/python3" "${PROJPATH}/Python/Endpoints.py" &
+sudo rfkill unblock all
 sudo --preserve-env=RUNUSER,HOMEDIR,DISPLAY,XAUTHORITY,PROJPATH -u $RUNUSER "${PROJPATH}/Shell/DisplayInit.sh"
 wait
