@@ -1,9 +1,10 @@
 from scapy.all import *
+import os
 import sys
 import time
 import threading
 import subprocess
-interface = "wlan1"
+interface = os.getenv("IFACE")
 #ApMAC = '1C:D6:BE:35:6A:EC'
 apMAC = sys.argv[1]
 clientMAC = sys.argv[2]

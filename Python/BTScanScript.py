@@ -3,8 +3,12 @@ import subprocess
 import requests
 import sys
 import io
+import os
 running = False
-interface = "wlan1"
+
+# Fetch network adapter interface
+interface = os.getenv("IFACE")
+
 apDictionary = {}
 hostDictionary = {}
 bt = None

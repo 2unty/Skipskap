@@ -4,7 +4,8 @@ import threading
 import requests
 import time
 import json
-interface = "wlan1"
+import os
+interface = os.getenv("IFACE")
 apDictionary = {}
 hostDictionary = {}
 endpoint = "http://0.0.0.0:5000/api/update"
