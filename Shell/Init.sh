@@ -10,7 +10,7 @@ if ((EUID != 0 )); then
 fi
 trap 'trap - EXIT; kill 0' EXIT
 export RUNUSER="hope"
-export HOMEDIR="/home/$runUser"
+export HOMEDIR="/home/$RUNUSER"
 export DISPLAY=":0"
 export XAUTHORITY="${HOMEDIR}/.Xauthority"
 export PROJPATH="${HOMEDIR}/Skipskap"
