@@ -1,6 +1,6 @@
-#!/bin/sh
+#!/bin/bash
 set -e
-if ((EUID != 0 )); then
+if (($EUID != 0 )); then
   echo "Run as root"
   exit 1
 fi
