@@ -16,5 +16,5 @@ export XAUTHORITY="${HOMEDIR}/.Xauthority"
 export PROJPATH="${HOMEDIR}/Skipskap"
 "${PROJPATH}/Python/venv/bin/python3" "${PROJPATH}/Python/ControlPanel.py" &
 "${PROJPATH}/Python/venv/bin/python3" "${PROJPATH}/Python/Endpoints.py" &
-sudo -u $runUser "${PROJPATH}/Shell/DisplayInit.sh"
+sudo -u $RUNUSER "${PROJPATH}/Shell/DisplayInit.sh"
 wait
