@@ -37,15 +37,15 @@ export default function App() {
         if (!res.ok) throw new Error('Failed to fetch');
 	if (!fetched.current){
 	  fetched.current = true;
-          const json = await res.json();
+    const json = await res.json();
 	  const nodes: AppNode[] = [];
 	  const edges: Edge[] = [];
 	  let xIncrement = 0;
 	  let mainIncrement = 0;
 	  let yIncrement = 0;
 	  json.LINKS.forEach(LINK => {
-	    const apNameID = `AP${LINK[1]}`; // LINK.APID
-	    let hostNameID = `HOST${LINK[2]}`; // LINK.HOSTID
+	    const apNameID = `AP${LINK[2]}`; // LINK.APID
+	    let hostNameID = `HOST${LINK[1]}`; // LINK.HOSTID
 	    if(!apList.current[apNameID]){ // Access point isn't a node yet
 	      // If ap[0] (APID) === LINK[1] (APID) return ap (AP array) 
 	      const APArray = json.APS.find(ap => {if(ap[0] === LINK[1]) return ap});
