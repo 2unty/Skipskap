@@ -48,7 +48,7 @@ export default function App() {
 	    let hostNameID = `HOST${LINK[1]}`; // LINK.HOSTID
 	    if(!apList.current[apNameID]){ // Access point isn't a node yet
 	      // If ap[0] (APID) === LINK[1] (APID) return ap (AP array) 
-	      const APArray = json.APS.find(ap => {if(ap[0] === LINK[1]) return ap});
+	      const APArray = json.APS.find(ap => {if(ap[0] === LINK[2]) return ap});
 	      const xPos = xIncrement * 500;
 	      let newEntry = {};
 	      newEntry["id"] = apNameID;
@@ -62,7 +62,7 @@ export default function App() {
 	    }
 	    if(apList.current[apNameID][0] < 500){ // Host isn't a node yet and AP has < 10 nodes
 	      while(hostList.current[hostNameID]) hostNameID = hostNameID+"I";
-	      const HOSTArray = json.HOSTS.find(host => {if(host[0] === LINK[2]) return host});
+	      const HOSTArray = json.HOSTS.find(host => {if(host[0] === LINK[1]) return host});
 	      /*let xPosi = Math.ceil((indexList[apNameID][1]-70)+indexList[apNameID][0]*50);
 	      let yPos = Math.sin((indexList[apNameID][0]*30) * (Math.PI / 180))*80;*/
 	      const xPos = apList.current[apNameID][0]%2==0 ? apList.current[apNameID][1]-100 : apList.current[apNameID][1]+80; //Alternate columns
