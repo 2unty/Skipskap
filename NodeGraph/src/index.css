@@ -17,7 +17,7 @@
 .BTNodes{
   padding: 10px;
   border-radius: var(--xy-node-border-radius, var(--xy-node-border-radius-default));
-  width: 150px;
+  width: 250px;
   font-size: 12px;
   color: #7ab2fa;
   text-align: center;

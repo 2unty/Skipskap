@@ -49,7 +49,7 @@ export default function App() {
                         if(!apList.current[apNameID]){ // Access point isn't a node yet
                           // If ap[0] (APID) === LINK[1] (APID) return ap (AP array) 
                             const APArray = json.APS.find(ap => {if(ap[0] === LINK[2]) return ap});
-                            const xPos = xIncrement * 600;
+                            const xPos = xIncrement * 650;
                             let newEntry = {};
                             newEntry["id"] = apNameID;
                             newEntry["type"] = "ap-node";
@@ -84,13 +84,13 @@ export default function App() {
                         const BTCompany = BT[2]; // BT.COMPANY
                         const BTID = `BT${BT[0]}`
                         if(!btList.current[BTCompany]){
-                            btList.current[BTCompany] = [0, xIncrement * 500]
+                            btList.current[BTCompany] = [0, xIncrement * 650]
                             xIncrement++;
                         }
                         if(btList.current[BTCompany][0] < 500){
                             let newEntry = {};
                             const xPos = btList.current[BTCompany][0]%2==0 ? btList.current[BTCompany][1]-150 : btList.current[BTCompany][1]+150; //Alternate columns
-                            const yPos = -370+(Math.floor(btList.current[BTCompany][0]/2)*-320); 
+                            const yPos = -380+(Math.floor(btList.current[BTCompany][0]/2)*-480); 
                             newEntry["id"] = BTID;
                             newEntry["type"] = "bt-node";
                             newEntry["position"] = {x: xPos, y: yPos};
