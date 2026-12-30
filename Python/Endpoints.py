@@ -165,6 +165,7 @@ def clearDB():
         fullData = {}
         conn = dbConn()
         queries = conn.cursor()
+        queries.execute("SET FOREIGN_KEY_CHECKS = 0")
         match arg:
             case "all":
                 queries.execute("TRUNCATE TABLE APS")
@@ -178,6 +179,7 @@ def clearDB():
             case "bt":
                 queries.execute("TRUNCATE TABLE BTS")
                 
+        queries.execute("SET FOREIGN_KEY_CHECKS = 1")
         queries.close()
         conn.close()
         return jsonify(fullData), 200 
