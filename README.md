@@ -71,13 +71,13 @@
 
 ### Shell Scripts
   - Shell scripts primarily ran by the python scripts in order to set things on the system level 
-    - ``BTInit.sh``: Starts the ``BTScanScript.py`` Python script within the correct virtual environment
-    - ``DisplayInit.sh``: Runs the main user interface 
-    - ``ExportDB.sh``: ***WORK IN PROCESS*** Exports a database via netcat to the IP and port of a machine connected to the hotspot
     - ``Init.sh``: The main initiation script. Starts all essential processes along with ``DisplayInit.sh``
-    - ``KillProcs.sh``: Kills all running Skipskap processes
+    - ``DisplayInit.sh``: Runs the main user interface 
     - ``MonitorInit.sh``: Turns off NetworkManager, switches the interface to monitor mode, then turns Network Manager back on
+    - ``BTInit.sh``: Starts the ``BTScanScript.py`` Python script within the correct virtual environment
     - ``NodeInit.sh``: Turns on the node graph 
+    - ``ExportDB.sh``: ***WORK IN PROCESS*** Exports a database via netcat to the IP and port of a machine connected to the hotspot
+    - ``KillProcs.sh``: Kills all running Skipskap processes
     - ``OffIface.sh``: Turns off the scanner interface so the wireless adapter stops blinking 
     - ``UplinkInit.sh``: Turns off NetworkManager, switches the interface to managed mode, then turns Network Manager back on
 
@@ -104,3 +104,7 @@ Finally, run the initiation script as root and wait for everything to bootup:
 cd Shell
 ./Init.sh
 ```
+
+## Bugs
+  - Turning the scanner off toggles hotspot back on even if it was turned off initially.
+    - This is due to autoconnect being set to true for the nmcli hotspot connection. NetworkManager restarts when toggling the scanner causing autoconnect to retoggle hotspot 
