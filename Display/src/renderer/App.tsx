@@ -84,7 +84,7 @@ function MainDash(props) {
   if (props.hostEntries.length > 0 || props.apEntries.length > 0 || props.btEntries.length > 0){
     for (let i = 0; i <= props.maxEntries-1; i++){
       if(!props.hostEntries[i]) break;
-      hostElements.push(<span id="rssiSpan">{props.hostEntries[i][0]} | {props.hostEntries[i][8]} | {props.hostEntries[i][3]} | {props.hostEntries[i][1]} | {props.hostEntries[i][2]} | {props.hostEntries[i][4]} | {Math.round((Date.now() / 1000) - props.hostEntries[i][6])}s</span>);
+      hostElements.push(<span id="rssiSpan">{props.hostEntries[i][0]} | {props.hostEntries[i][7]} | {props.hostEntries[i][3]} | {props.hostEntries[i][1]} | {props.hostEntries[i][2]} | {props.hostEntries[i][4]} | {Math.round((Date.now() / 1000) - props.hostEntries[i][5])}s</span>);
     }
     for (let i = 0; i <= props.maxEntries-1; i++){
       if(!props.apEntries[i]) break;
@@ -131,7 +131,7 @@ function HostDash(props) {
   if (props.hostEntries.length > 0){
     for (let i = 0; i <= props.maxEntries-1; i++){
       if(!props.hostEntries[i]) break;
-      hostElements.push(<span id="rssiSpan">{props.hostEntries[i][0]} | {props.hostEntries[i][8]} | {props.hostEntries[i][3]} | {props.hostEntries[i][1]} | {props.hostEntries[i][2]} | {props.hostEntries[i][4]} | {Math.round((Date.now() / 1000) - props.hostEntries[i][6])}s</span>);
+      hostElements.push(<span id="rssiSpan">{props.hostEntries[i][0]} | {props.hostEntries[i][7]} | {props.hostEntries[i][3]} | {props.hostEntries[i][1]} | {props.hostEntries[i][2]} | {props.hostEntries[i][4]} | {Math.round((Date.now() / 1000) - props.hostEntries[i][5])}s</span>);
     }
   }
   return (
