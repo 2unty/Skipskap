@@ -55,7 +55,7 @@ export default function App() {
                             newEntry["type"] = "ap-node";
                             newEntry["data"] = {label: [APArray[0], APArray[1], APArray[2], APArray[3], APArray[4], APArray[5], APArray[6], APArray[7], APArray[8], APArray[9]]};
                             newEntry["position"] = {x: xPos, y: 0};
-                            newEntry["style"] = {width: 250, height: 100}
+                            newEntry["style"] = {width: 350, height: 100}
                             apList.current[apNameID] = [0, xPos]; // Count & offset, position of AP on node graph
                             nodes[mainIncrement] = newEntry;
                             xIncrement++;
@@ -74,7 +74,7 @@ export default function App() {
                             newEntry["type"] = "host-node";
                             newEntry["data"] = {label: [HOSTArray[0], HOSTArray[1], HOSTArray[2], HOSTArray[3], HOSTArray[4], LINK[3], HOSTArray[5], HOSTArray[6], HOSTArray[7]]};
                             newEntry["position"] = {x: coordArray[0], y: coordArray[1]};
-                            newEntry["style"] = {width: 250, height: 100}
+                            newEntry["style"] = {width: 350, height: 100}
                             hostList.current[hostNameID] = [HOSTArray[0], HOSTArray[5], mainIncrement, coordArray];
                             apList.current[apNameID][0]++;
                             nodes[mainIncrement] = newEntry;
