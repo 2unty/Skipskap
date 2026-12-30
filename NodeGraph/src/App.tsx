@@ -49,7 +49,7 @@ export default function App() {
                         if(!apList.current[apNameID]){ // Access point isn't a node yet
                           // If ap[0] (APID) === LINK[1] (APID) return ap (AP array) 
                             const APArray = json.APS.find(ap => {if(ap[0] === LINK[2]) return ap});
-                            const xPos = xIncrement * 650;
+                            const xPos = xIncrement * 750;
                             let newEntry = {};
                             newEntry["id"] = apNameID;
                             newEntry["type"] = "ap-node";
@@ -84,7 +84,7 @@ export default function App() {
                         const BTCompany = BT[2]; // BT.COMPANY
                         const BTID = `BT${BT[0]}`
                         if(!btList.current[BTCompany]){
-                            btList.current[BTCompany] = [0, xIncrement * 650]
+                            btList.current[BTCompany] = [0, xIncrement * 750]
                             xIncrement++;
                         }
                         if(btList.current[BTCompany][0] < 500){
