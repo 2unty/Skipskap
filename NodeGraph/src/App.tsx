@@ -65,8 +65,8 @@ export default function App() {
                             const HOSTArray = json.HOSTS.find(host => {if(host[0] === LINK[1]) return host});
                             /*let xPosi = Math.ceil((indexList[apNameID][1]-70)+indexList[apNameID][0]*50);
                             let yPos = Math.sin((indexList[apNameID][0]*30) * (Math.PI / 180))*80;*/
-                            const xPos = apList.current[apNameID][0]%2==0 ? apList.current[apNameID][1]-200 : apList.current[apNameID][1]+180; //Alternate columns
-                            const yPos = 300+(Math.floor(apList.current[apNameID][0]/2)*380); // Down one row for every two entries
+                            const xPos = apList.current[apNameID][0]%2==0 ? apList.current[apNameID][1]-150 : apList.current[apNameID][1]+150; //Alternate columns
+                            const yPos = 370+(Math.floor(apList.current[apNameID][0]/2)*320); // Down one row for every two entries
                             let newEntry = {};
                             let coordArray = [xPos, yPos];
                             newEntry["id"] = hostNameID;
@@ -89,8 +89,8 @@ export default function App() {
                         }
                         if(btList.current[BTCompany][0] < 500){
                             let newEntry = {};
-                            const xPos = btList.current[BTCompany][0]%2==0 ? btList.current[BTCompany][1]-100 : btList.current[BTCompany][1]+80; //Alternate columns
-                            const yPos = -300+(Math.floor(btList.current[BTCompany][0]/2)*-280); 
+                            const xPos = btList.current[BTCompany][0]%2==0 ? btList.current[BTCompany][1]-150 : btList.current[BTCompany][1]+150; //Alternate columns
+                            const yPos = -370+(Math.floor(btList.current[BTCompany][0]/2)*-320); 
                             newEntry["id"] = BTID;
                             newEntry["type"] = "bt-node";
                             newEntry["position"] = {x: xPos, y: yPos};
