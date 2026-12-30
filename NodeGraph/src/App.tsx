@@ -53,8 +53,9 @@ export default function App() {
                             let newEntry = {};
                             newEntry["id"] = apNameID;
                             newEntry["type"] = "ap-node";
-                            newEntry["position"] = {x: xPos, y: 0};
                             newEntry["data"] = {label: [APArray[0], APArray[1], APArray[2], APArray[3], APArray[4], APArray[5], APArray[6], APArray[7], APArray[8], APArray[9]]};
+                            newEntry["position"] = {x: xPos, y: 0};
+                            newEntry["style"] = {width: 250, height: 100}
                             apList.current[apNameID] = [0, xPos]; // Count & offset, position of AP on node graph
                             nodes[mainIncrement] = newEntry;
                             xIncrement++;
@@ -72,55 +73,36 @@ export default function App() {
                             newEntry["id"] = hostNameID;
                             newEntry["type"] = "host-node";
                             newEntry["data"] = {label: [HOSTArray[0], HOSTArray[1], HOSTArray[2], HOSTArray[3], HOSTArray[4], LINK[3], HOSTArray[5], HOSTArray[6], HOSTArray[7]]};
-                            /*let found = false;
-                            Object.values(hostList.current).map((HOST, index) => { // Holy shitty booty code
-                              if(!found && HOSTArray[5] < HOST[1]){ // If the RSSI of this host is less then the one in the list
-                                newEntry["position"] = {x: HOST[3][0], y: HOST[3][1]};
-                            coordArray = [HOST[3][0], HOST[3][1]]
-                            found = true;
-                            return;
-                            }
-                            if(found){
-                              if(index+1) {
-                                const next = index+1 
-                                HOST[3] = [next[3][0],next[3][1]];
-                                nodes[HOST[2]]["position"] = {x: next[3][0], y: next[3][1]};
-                              } else {
-                                HOST[3] = [xPos, yPos];
-                                nodes[HOST[2]]["position"] = {x: next[3][0], y: next[3][1]};
-                              }
-                            }
-                          })
-                          newEntry["position"] = !found ? {x: coordArray[0], y: coordArray[1]} : newEntry["position"]; */
                             newEntry["position"] = {x: coordArray[0], y: coordArray[1]};
+                            newEntry["style"] = {width: 250, height: 100}
                             hostList.current[hostNameID] = [HOSTArray[0], HOSTArray[5], mainIncrement, coordArray];
                             apList.current[apNameID][0]++;
                             nodes[mainIncrement] = newEntry;
                             mainIncrement++;
                         }
-                  })
-                  xIncrement = 0;
-                  json.BTS.forEach(BT => {
-                      const BTCompany = BT[2]; // BT.COMPANY
-                      const BTID = `BT${BT[0]}`
-                      if(!btList.current[BTCompany]){
-                          btList.current[BTCompany] = [0, xIncrement * 500]
-                          xIncrement++;
-                      }
-                      if(btList.current[BTCompany][0] < 500){
-                          let newEntry = {};
-                          const xPos = btList.current[BTCompany][0]%2==0 ? btList.current[BTCompany][1]-100 : btList.current[BTCompany][1]+80; //Alternate columns
-                          const yPos = -300+(Math.floor(btList.current[BTCompany][0]/2)*-280); 
-                          newEntry["id"] = BTID;
-                          newEntry["type"] = "bt-node";
-                          newEntry["position"] = {x: xPos, y: yPos};
-                          newEntry["data"] = {label: [BT[0], BT[1], BT[2], BT[3], BT[4], BT[5], BT[6], BT[7]]};
-                          btList.current[BTCompany][0]++;
-                          nodes[mainIncrement] = newEntry;
-                          mainIncrement++;
-                      }
-                  })
-                  setNodes(nodes);
+                    })
+                    xIncrement = 0;
+                    json.BTS.forEach(BT => {
+                        const BTCompany = BT[2]; // BT.COMPANY
+                        const BTID = `BT${BT[0]}`
+                        if(!btList.current[BTCompany]){
+                            btList.current[BTCompany] = [0, xIncrement * 500]
+                            xIncrement++;
+                        }
+                        if(btList.current[BTCompany][0] < 500){
+                            let newEntry = {};
+                            const xPos = btList.current[BTCompany][0]%2==0 ? btList.current[BTCompany][1]-100 : btList.current[BTCompany][1]+80; //Alternate columns
+                            const yPos = -300+(Math.floor(btList.current[BTCompany][0]/2)*-280); 
+                            newEntry["id"] = BTID;
+                            newEntry["type"] = "bt-node";
+                            newEntry["position"] = {x: xPos, y: yPos};
+                            newEntry["data"] = {label: [BT[0], BT[1], BT[2], BT[3], BT[4], BT[5], BT[6], BT[7]]};
+                            btList.current[BTCompany][0]++;
+                            nodes[mainIncrement] = newEntry;
+                            mainIncrement++;
+                        }
+                    })
+                    setNodes(nodes);
                 }
             } catch (err) {
                 alert(`Couldnt't fetch database information: ${err.message}`);
