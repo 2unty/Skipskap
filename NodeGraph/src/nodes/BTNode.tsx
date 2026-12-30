@@ -9,14 +9,14 @@ export function BTNode({
   return (
     // We add this class to use the same styles as React Flow's default nodes.
     <div className="BTNodes">
-      <div>ID: {data.label[0]}</div>
-      <div>MAC: {data.label[1]}</div>
-      <div>COMPANY: {data.label[2]}</div>
-      <div>LOCALNAME: {data.label[3]}</div>
-      <div>VENDOR: {data.label[4]}</div>
-      <div>RSSI: {data.label[5]!=0 ? data.label[5] : "--"} dBm</div>
-      <div>LAST AD: {(new Date(data.label[6] * 1000)).toString()}</div>
-      <div>FIRST AD: {(new Date(data.label[7] * 1000)).toString()}</div>
+      <div><p><u>ID:</u> {data.label[0]}</p></div>
+      <div><p><u>MAC:</u> {data.label[1]}</p></div>
+      <div><p><u>COMPANY:</u> {data.label[2]}</p></div>
+      <div><p><u>LOCALNAME:</u> {data.label[3]}</p></div>
+      <div><p><u>VENDOR:</u> {data.label[4]}</p></div>
+      <div><p><u>RSSI:</u> {data.label[5]!=0 ? data.label[5] : "--"} dBm</p></div>
+      <div><p><u>LAST AD:</u> {(new Date(data.label[6] * 1000)).toString()}</p></div>
+      <div><p><u>FIRST AD:</u> {(new Date(data.label[7] * 1000)).toString()}</p></div>
       <Handle type="source" position={Position.Bottom} />
     </div>
   );

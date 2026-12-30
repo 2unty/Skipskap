@@ -49,7 +49,7 @@ export default function App() {
                         if(!apList.current[apNameID]){ // Access point isn't a node yet
                           // If ap[0] (APID) === LINK[1] (APID) return ap (AP array) 
                             const APArray = json.APS.find(ap => {if(ap[0] === LINK[2]) return ap});
-                            const xPos = xIncrement * 500;
+                            const xPos = xIncrement * 600;
                             let newEntry = {};
                             newEntry["id"] = apNameID;
                             newEntry["type"] = "ap-node";
@@ -65,8 +65,8 @@ export default function App() {
                             const HOSTArray = json.HOSTS.find(host => {if(host[0] === LINK[1]) return host});
                             /*let xPosi = Math.ceil((indexList[apNameID][1]-70)+indexList[apNameID][0]*50);
                             let yPos = Math.sin((indexList[apNameID][0]*30) * (Math.PI / 180))*80;*/
-                            const xPos = apList.current[apNameID][0]%2==0 ? apList.current[apNameID][1]-100 : apList.current[apNameID][1]+80; //Alternate columns
-                            const yPos = 300+(Math.floor(apList.current[apNameID][0]/2)*280); // Down one row for every two entries
+                            const xPos = apList.current[apNameID][0]%2==0 ? apList.current[apNameID][1]-200 : apList.current[apNameID][1]+180; //Alternate columns
+                            const yPos = 300+(Math.floor(apList.current[apNameID][0]/2)*380); // Down one row for every two entries
                             let newEntry = {};
                             let coordArray = [xPos, yPos];
                             newEntry["id"] = hostNameID;
