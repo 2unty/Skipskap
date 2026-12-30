@@ -15,8 +15,8 @@ export function BTNode({
       <div><p><u>LOCALNAME:</u> {data.label[3]}</p></div>
       <div><p><u>VENDOR:</u> {data.label[4]}</p></div>
       <div><p><u>RSSI:</u> {data.label[5]!=0 ? data.label[5] : "--"} dBm</p></div>
-      <div><p><u>LAST AD:</u> {(new Date(data.label[6] * 1000)).toString()}</p></div>
-      <div><p><u>FIRST AD:</u> {(new Date(data.label[7] * 1000)).toString()}</p></div>
+      <div><p><u>LAST AD:</u> {(new Date(data.label[6] * 1000)).toLocaleString()}</p></div>
+      <div><p><u>FIRST AD:</u> {(new Date(data.label[7] * 1000)).toLocaleString()}</p></div>
       <Handle type="source" position={Position.Bottom} />
     </div>
   );
