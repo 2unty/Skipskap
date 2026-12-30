@@ -16,8 +16,8 @@ export function APNode({
       <div><p><u>TOTAL PROBE COUNT:</u> {data.label[5]}</p></div>
       <div><p><u>HOSTS:</u> {data.label[4]}</p></div>
       <div><p><u>COMMENT:</u> {data.label[9]}</p></div>
-      <div><p><u>FIRST BEACON:</u> {(new Date(data.label[8] * 1000)).toString()}</p></div>
-      <div><p><u>LAST BEACON:</u> {(new Date(data.label[7] * 1000)).toString()}</p></div>
+      <div><p><u>FIRST BEACON:</u> {(new Date(data.label[8] * 1000)).toLocaleString()}</p></div>
+      <div><p><u>LAST BEACON:</u> {(new Date(data.label[7] * 1000)).toLocaleString()}</p></div>
       <Handle type="source" position={Position.Bottom} />
     </div>
   );
