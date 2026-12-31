@@ -54,7 +54,7 @@ def handleProbe(packet):
                 else:
                     payload = {
                         "AP": {
-                            "SSID": ssid
+                            "SSID": ssid,
                             "BSSID": dest
                         },
                         "HOST": {
