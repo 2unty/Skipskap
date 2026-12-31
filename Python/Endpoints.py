@@ -57,8 +57,9 @@ def updateEntry():
                         else: # New new AP entry
                             # Fetch how many hidden networks already existWhat tx power would one need to jam wifi
                             queries.execute("SELECT COUNT(*) FROM APS WHERE SSID LIKE '--Hidden %'")
-                            count = queries.fetchone()
-                            name = count and f"--Hidden {int(count[0])+1}--" or "--Hidden 1--"
+                            #count = queries.fetchone()
+                            #name = count and f"--Hidden {int(count[0])+1}--" or "--Hidden 1--"
+                            name="Hiddennnnlol"
                             print(f"New hidden network {name}", flush=True)
 
                             queries.execute("INSERT INTO APS (BSSID, SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES (?, ?, 'NONE', 0, 0, ?, ?, 0)", (data["AP"]["BSSID"], name, time.time(), time.time()))
@@ -72,8 +73,9 @@ def updateEntry():
                         else: # New new AP entry
                             # Fetch how many hidden networks already exist
                             queries.execute("SELECT COUNT(*) FROM APS WHERE SSID LIKE '--Hidden %'")
-                            count = queries.fetchone()
-                            name = count and f"--Hidden {int(count[0])+1}--" or "--Hidden 1--"
+                            #count = queries.fetchone()
+                            #name = count and f"--Hidden {int(count[0])+1}--" or "--Hidden 1--"
+                            name="Hiddennnnnnn1111"
                             print(f"New hidden network {name}", flush=True)
 
                             queries.execute("INSERT INTO APS (BSSID, SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES (?, ?, 'NONE', 0, 0, ?, ?, 0)", (data["AP"]["BSSID"], name, time.time(), time.time()))
