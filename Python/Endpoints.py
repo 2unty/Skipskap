@@ -88,7 +88,7 @@ def updateEntry():
                     if not queries.fetchall():
                         queries.execute("INSERT INTO APS (SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES ('--Unknown Hiddens--', 'NONE', 0, 0, ?, ?, 0)", (time.time(), time.time()))
 
-                    queries.execute("SELECT ID FROM APS WHERE SSID = --Unknown Hiddens--")
+                    queries.execute("SELECT ID FROM APS WHERE SSID = '--Unknown Hiddens--'")
                     apID = int(queries.fetchone()[0])
 
             else:
