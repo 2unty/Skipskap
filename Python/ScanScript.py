@@ -39,15 +39,29 @@ def handleProbe(packet):
                     ssid = info_layer.info.decode('utf-8', errors='ignore')
 
             if packet.subtype == 4: # Probe request frame
-                payload = {
-                    "AP": {
-                        "SSID": ssid
-                    },
-                    "HOST": {
-                        "MAC": addr, # Transmitter address (client device)
-                        "RSSI": rssi,
+                # Check if this a broadcast or targetted probe
+                dest = packet.addr3
+                if dest == "ff:ff:ff:ff:ff:ff":
+                    payload = {
+                        "AP": {
+                            "SSID": ssid
+                        },
+                        "HOST": {
+                            "MAC": addr, # Transmitter address (client device)
+                            "RSSI": rssi,
+                        }
                     }
-                }
+                else:
+                    payload = {
+                        "AP": {
+                            "SSID": ssid
+                            "BSSID": dest
+                        },
+                        "HOST": {
+                            "MAC": addr, # Transmitter address (client device)
+                            "RSSI": rssi,
+                        }
+                    }
 
             elif packet.subtype == 8: # Beacon frame
                 payload = {
