@@ -79,14 +79,17 @@ def updateEntry():
 
                             queries.execute("INSERT INTO APS (BSSID, SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES (?, ?, 'NONE', 0, 0, ?, ?, 0)", (data["AP"]["BSSID"], name, time.time(), time.time()))
 
+                    queries.execute("SELECT ID FROM APS WHERE BSSID = ?", (data["AP"]["BSSID"],))
+                    apID = int(queries.fetchone()[0])
+
                 else: # If we don't know the MAC of the hidden network
                     print("Unknown hidden", flush=True)
                     queries.execute("SELECT * FROM APS WHERE SSID = '--Unknown Hiddens--'")
                     if not queries.fetchall():
                         queries.execute("INSERT INTO APS (SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES ('--Unknown Hiddens--', 'NONE', 0, 0, ?, ?, 0)", (time.time(), time.time()))
 
-                queries.execute("SELECT ID FROM APS WHERE BSSID = ?", (data["AP"]["BSSID"],))
-                apID = int(queries.fetchone()[0])
+                    queries.execute("SELECT ID FROM APS WHERE SSID = ?", (data["AP"]["SSID"],))
+                    apID = int(queries.fetchone()[0])
 
             else:
                 # Search for access points by SSID
