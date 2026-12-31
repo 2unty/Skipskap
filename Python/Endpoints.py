@@ -49,6 +49,7 @@ def updateEntry():
                     queries.execute("SELECT * FROM APS WHERE BSSID = ?", (data["AP"]["BSSID"],))
                     AP = queries.fetchall()
                     if not "HOST" in data: # Beacon frame
+                        print("Beacon hidden")
                         if AP: # Update RSSI, vendor, and timestamp
                             vendor = resolveVendor(data["AP"]["BSSID"])
                             queries.execute("UPDATE APS SET RSSI = ?, VENDOR = ?, TIMESTAMP = ? WHERE BSSID = ?", (data["AP"]["RSSI"], vendor, time.time(), data["AP"]["BSSID"]))
@@ -56,13 +57,14 @@ def updateEntry():
                         else: # New new AP entry
                             # Fetch how many hidden networks already existWhat tx power would one need to jam wifi
                             queries.execute("SELECT COUNT(*) FROM APS WHERE SSID LIKE '--Hidden %'")
-                            count = int(queries.fetchone()[0])
-                            name = count and f"--Hidden {count+1}--" or "--Hidden 1--"
+                            count = queries.fetchone()
+                            name = count and f"--Hidden {int(count[0])+1}--" or "--Hidden 1--"
                             print(f"New hidden network {name}")
 
                             queries.execute("INSERT INTO APS (BSSID, SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES (?, ?, 'NONE', 0, 0, ?, ?, 0)", (data["AP"]["BSSID"], name, time.time(), time.time()))
 
                     else: # Probe 
+                        print("Probe hidden")
                         if AP: # Update RSSI, vendor, and timestamp
                             vendor = resolveVendor(data["AP"]["BSSID"])
                             queries.execute("UPDATE APS SET VENDOR = ?, TIMESTAMP = ? WHERE BSSID = ?", (vendor, time.time(), data["AP"]["BSSID"]))
@@ -70,8 +72,8 @@ def updateEntry():
                         else: # New new AP entry
                             # Fetch how many hidden networks already exist
                             queries.execute("SELECT COUNT(*) FROM APS WHERE SSID LIKE '--Hidden %'")
-                            count = int(queries.fetchone()[0])
-                            name = count and f"--Hidden {count+1}--" or "--Hidden 1--"
+                            count = queries.fetchone()
+                            name = count and f"--Hidden {int(count[0])+1}--" or "--Hidden 1--"
                             print(f"New hidden network {name}")
 
                             queries.execute("INSERT INTO APS (BSSID, SSID, COMMENT, COUNT, HOSTS, TIMESTAMP, FIRSTSIG, RSSI) VALUES (?, ?, 'NONE', 0, 0, ?, ?, 0)", (data["AP"]["BSSID"], name, time.time(), time.time()))
